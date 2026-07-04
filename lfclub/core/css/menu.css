@@ -1,0 +1,537 @@
+/* 
+   LFCLUB MENU CONSOLIDADO 
+   Basado en la arquitectura de lfclub_bk/ con tema Crema/Oscuro
+*/
+
+@font-face {
+    font-family: 'Chunko';
+    src: url('../../assets/fuentes/chunko.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+:root {
+    --bg-crema: #f9f0c9;
+    --text-oscuro: #34362b;
+    --categoria-color: #34362b;
+    --categoria-border-color: #34362b;
+}
+
+/* Estilos de bloque general */
+body,
+.menu-fragment {
+    background-color: var(--bg-crema);
+    color: var(--text-oscuro);
+    font-family: 'League Spartan', sans-serif;
+}
+
+/* Fuentes específicas para títulos */
+h1,
+h2,
+h3,
+.menu-page-title,
+.family-title,
+.modal-product-name {
+    font-family: 'Chunko', sans-serif !important;
+}
+
+.menu-sticky-area {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--bg-crema);
+    width: 100%;
+}
+
+.menu-header-wrapper {
+    padding-top: 10px;
+    padding-bottom: 5px;
+    width: 90%;
+    margin: 0px auto;
+}
+
+.menu-page-header {
+    height: 100px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-image 0.5s ease-in-out;
+    margin: 0 auto;
+    padding: 0 7px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.menu-page-title {
+    position: relative;
+    z-index: 2;
+    color: #f9f0c9;
+    font-size: 1.8rem;
+    font-weight: bold;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.header-button {
+    position: relative;
+    z-index: 30;
+    padding: 10px;
+}
+
+.header-button img {
+    height: 35px;
+    width: auto;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    transition: transform 0.2s ease;
+    padding-top: 5px;
+    margin-right: 5px;
+}
+
+.menu-cart-icon {
+    height: 38px;
+    width: auto;
+}
+
+.header-button:active img {
+    transform: scale(0.9);
+}
+
+/* --- QUICK NAV & SEARCH --- */
+.quick-nav-container {
+    position: relative;
+    width: 100%;
+    height: 45px;
+    background: #f9f0c9;
+    padding: 0px;
+    display: flex;
+    align-items: center;
+    overflow: visible;
+    z-index: 999;
+    box-sizing: border-box;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.family-quick-nav {
+    position: relative;
+    z-index: 1;
+    flex-grow: 1;
+    height: 100%;
+    white-space: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 0 39px 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0;
+    scroll-behavior: smooth;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.quick-nav-button {
+    display: inline-block;
+    background-color: transparent;
+    color: var(--text-oscuro);
+    border: 3px solid var(--text-oscuro);
+    border-radius: 20px;
+    padding: 6px 12px 4px 12px;
+    margin-right: 8px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+    font-family: 'LEAGUE SPARTAN';
+}
+
+.quick-nav-button.active {
+    background-color: var(--text-oscuro);
+    color: var(--bg-crema);
+}
+
+/* Búsqueda */
+/* Desvanecimiento rápido de los pills cuando el padre está activo */
+.quick-nav-container.active .family-quick-nav {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* --- BUSCADOR INTEGRADO (METAMORFOSIS) --- */
+.search-integrated-container {
+    position: absolute;
+    right: 0px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 28px;
+    background-color: #f9f0c9;
+    border: 3px solid rgba(52, 54, 43, 0.4);
+    border-right: none;
+    border-radius: 20px 0 0 20px;
+    display: flex;
+    align-items: center;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    z-index: 100;
+}
+
+/* Expansión vinculada al padre activo */
+.quick-nav-container.active .search-integrated-container {
+    width: 95%;
+    border-radius: 20px 0 0 20px;
+    background-color: var(--bg-crema);
+    border-color: rgba(52, 54, 43, 0.4);
+    border-right: none;
+}
+
+.search-input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: transparent;
+    padding: 4px 50px 0px 20px;
+    color: var(--text-oscuro);
+    font-family: 'League Spartan', sans-serif !important;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    /* Para que coincida con la estética del sitio */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease 0.1s;
+}
+
+.search-input::placeholder {
+    font-family: 'League Spartan', sans-serif !important;
+    color: #34362b;
+    opacity: 1;
+    font-weight: 600;
+}
+
+.quick-nav-container.active .search-input {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* El gatillo visual (Lupa -> X) */
+.search-trigger {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 32px;
+    height: 100%;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    z-index: 2;
+}
+
+/* Pseudo-elementos para la LUPA que se transforma en X */
+.search-trigger::before,
+.search-trigger::after {
+    content: '';
+    position: absolute;
+    background-color: rgba(52, 54, 43, 0.4);
+    /* Color oscuro del tema con opacidad */
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Aro de la lupa */
+.search-trigger::before {
+    width: 10px;
+    height: 10px;
+    border: 2px solid rgba(52, 54, 43, 0.4);
+    background-color: transparent;
+    border-radius: 50%;
+    transform: translate(-2px, -2px);
+}
+
+/* Mango de la lupa */
+.search-trigger::after {
+    width: 1.5px;
+    height: 5px;
+    transform: translate(5px, 5px) rotate(-45deg);
+}
+
+/* Transformación a X (cambio a oscuro sobre fondo crema) */
+.quick-nav-container.active .search-trigger::before,
+.quick-nav-container.active .search-trigger::after {
+    background-color: rgba(52, 54, 43, 0.4);
+    border-color: rgba(52, 54, 43, 0.4);
+}
+
+.quick-nav-container.active .search-trigger::before {
+    width: 2px;
+    height: 18px;
+    border: none;
+    border-radius: 0;
+    transform: translate(0, 0) rotate(45deg);
+}
+
+.quick-nav-container.active .search-trigger::after {
+    width: 2px;
+    height: 18px;
+    transform: translate(0, 0) rotate(-45deg);
+}
+
+
+.quick-nav-container.search-persistent .search-input::placeholder {
+    color: #34362b;
+    opacity: 1;
+}
+
+.quick-nav-container.search-persistent .search-icon-inside {
+    position: absolute;
+    right: 20px;
+    width: 20px;
+    height: auto;
+    pointer-events: none;
+    filter: brightness(0.2);
+}
+
+.quick-nav-container.search-persistent .search-icon-close {
+    right: 45px;
+    /* Adjusting close button position if needed */
+}
+
+.quick-nav-container.search-active .family-quick-nav {
+    opacity: 0;
+    transform: translateX(-20px);
+    pointer-events: none;
+}
+
+.quick-nav-container.search-active .search-toggle-btn {
+    display: none;
+}
+
+/* --- PRODUCT LIST --- */
+.product-list-container {
+    width: 100%;
+    overflow-y: auto;
+    position: relative;
+    padding-bottom: 70vh;
+    background-color: var(--bg-crema);
+    width: 90%;
+    margin: 0px auto;
+}
+
+.family-group {
+    margin-bottom: 20px;
+    scroll-margin-top: 135px;
+    /* Espacio para el header sticky total */
+}
+
+.family-title {
+    color: var(--text-oscuro);
+    font-size: 1.55rem;
+    margin: 5px 15px 0px;
+    /* Reducimos el margin-top de 15px a 5px */
+    text-transform: uppercase;
+    text-align: center;
+    /* Se mantiene visible pero se esconderá bajo el sticky al navegar */
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    border-bottom: 1px solid rgba(52, 54, 43, 0.2);
+    margin-bottom: 5px;
+    transition: background-color 0.2s ease;
+}
+
+.item-image-container {
+    width: 70px;
+    height: 70px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+.item-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.item-content {
+    flex-grow: 1;
+}
+
+.item-content h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.1rem;
+    font-family: 'League Spartan', sans-serif !important;
+    color: var(--text-oscuro);
+}
+
+.item-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.item-price {
+    font-family: 'League Spartan', sans-serif !important;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--text-oscuro);
+    margin-left: auto;
+    margin-right: 3px;
+}
+
+.view-button {
+    background-color: #34362b;
+    color: #f9f0c9;
+    border: 1px solid var(--text-oscuro);
+    border-radius: 20px;
+    padding: 4px 12px 1px 12px;
+    font-size: 0.9rem;
+    font-family: 'League Spartan', sans-serif !important;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+/* --- MODAL --- */
+.product-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.product-modal-overlay.visible {
+    display: flex;
+    opacity: 1;
+}
+
+.product-modal-content {
+    /* background-color: var(--bg-crema); */
+    color: #ffffff;
+    padding: 30px 20px;
+    border-radius: 25px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    position: relative;
+    /* box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4); */
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 2.5rem;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 100;
+    /* Asegura que no sea tapado al hacer zoom de la foto */
+}
+
+.modal-image-container {
+    height: 250px;
+    width: 100%;
+    margin-bottom: 20px;
+    display: block;
+    position: relative;
+    z-index: 10;
+}
+
+/* Override explícito para PinchZoom sin romper su propio display */
+.pinch-zoom-container {
+    overflow: visible !important;
+    height: 100% !important;
+    width: 100% !important;
+    display: block !important;
+    z-index: 11 !important;
+}
+
+.modal-product-image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 15px;
+    touch-action: none;
+    z-index: 12;
+}
+
+.modal-product-name {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.modal-product-description {
+    font-size: 1rem;
+    opacity: 0.8;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.modal-product-price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 25px;
+    color: #dcf73d;
+
+}
+
+.modal-add-to-cart-btn {
+    background-color: #f9f0c9;
+    color: #34362b;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: bold;
+    font-family: 'League Spartan', sans-serif !important;
+    text-transform: uppercase;
+    width: 57%;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.modal-add-to-cart-btn:active {
+    transform: scale(0.95);
+}
+
+/* Animación de resaltado para resultados de búsqueda */
+@keyframes searchFlash {
+    0% {
+        background-color: rgba(212, 175, 55, 0.4);
+    }
+
+    100% {
+        background-color: transparent;
+    }
+}
+
+.search-highlight {
+    animation: searchFlash 2s ease-out forwards;
+}
+
+.spotify-container {
+    width: 96%;
+    margin-top: 0px;
+    margin-bottom: -28px;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+}

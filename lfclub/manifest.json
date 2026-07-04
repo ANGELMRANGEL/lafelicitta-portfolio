@@ -1,0 +1,21 @@
+{
+    "name": "La Felicittà Club",
+    "short_name": "Club",
+    "description": "Menú exclusivo de La Felicittà Club.",
+    "start_url": "index.php",
+    "display": "standalone",
+    "background_color": "#000000",
+    "theme_color": "#000000",
+    "icons": [
+        {
+            "src": "lfclub-ico.jpg",
+            "sizes": "512x512",
+            "type": "image/jpeg"
+        },
+        {
+            "src": "lfclub-ico.jpg",
+            "sizes": "192x192",
+            "type": "image/jpeg"
+        }
+    ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Pizza ON",
+  "short_name": "Pizza ON",
+  "description": "Manú de Pizzas",
+  "start_url": "/pizzaon/index.php",
+  "scope": "/pizzaon/",
+  "id": "/pizzaon/index.php",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#c90022",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icons/icon-192x192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icons/icon-512x512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}

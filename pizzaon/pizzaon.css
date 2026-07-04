@@ -1,0 +1,1412 @@
+/* Animation Keyframes: Define el movimiento de desplazamiento */
+@keyframes scroll-left {
+    0% {
+        transform: translateX(0%);
+    }
+    100% {
+        /* Mueve el contenido el 50% de su ancho (una imagen) */
+        transform: translateX(-50%);
+    }
+}
+
+/* --- NUEVOS KEYFRAMES PARA EL EFECTO DE PULSO --- */
+@keyframes pulse-effect {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.05); /* Ligeramente más grande */
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* --- CLAVE: Keyframes para la animación de rebote --- */
+@keyframes bounce-x {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(var(--bounce-x-direction, 10px)); }
+}
+
+@keyframes bounce-y {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(var(--bounce-y-direction, 10px)); }
+}
+
+/* Clases que aplican la animación */
+.bouncing-x {
+    animation: bounce-x 0.2s ease-out;
+}
+
+.bouncing-y {
+    animation: bounce-y 0.2s ease-out;
+}
+
+/* --- KEYFRAMES AÑADIDOS DE 1.php --- */
+@keyframes girar {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes scroll-bg {
+    from { background-position-x: 0; }
+    to { background-position-x: -1000px; }
+}
+/* --- FIN KEYFRAMES AÑADIDOS --- */
+
+
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    background-color: #000000;
+    /* CLAVE: Bloquea el scroll en el cuerpo principal de la página */
+    overflow: hidden; /* Evita cualquier scroll */
+    font-family: 'League Spartan', sans-serif;
+    color: #fff;
+    /* CLAVE: Ayuda a la posición fija en móviles */
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+
+    /* --- FIX: ELIMINAR EL RESALTADO DE TAP EN WEBKIT --- */
+    -webkit-tap-highlight-color: transparent;
+    font-size: 16px; /* Añadido de 1.php */
+}
+
+/* --- REGLAS PARA OCULTAR SCROLLBAR --- */
+body::-webkit-scrollbar {
+    display: none;
+}
+body {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+.title-bg {
+    background-color: #c90022;
+}
+/* Estilos para el header sticky en el slide de lista */
+.lista-slide .title-bg {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    padding: 15px 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.swiper-container {
+    /* CLAVE: Ocupa el 100% de la altura del viewport */
+    width: 100%;
+    height: 100dvh; /* SOLUCIÓN AL PROBLEMA DE ALTURA EN MÓVILES */
+    position: relative;
+    z-index: 1;
+    overflow: hidden; /* CLAVE: Oculta el desbordamiento del swiper-wrapper */
+    box-sizing: border-box;
+    transition: filter 0.3s ease-in-out; /* --- NUEVO: Transición para el efecto blur --- */
+}
+
+/* --- NUEVO: Clase para aplicar el desenfoque al fondo --- */
+.swiper-container.blur-background {
+    filter: blur(8px);
+}
+    .footer-text {
+            font-family: 'Jersey 10', sans-serif; /* Usamos la fuente 'Jersey 10' */
+            font-size: 14px; 
+            letter-spacing: 0.5px;
+        }
+
+.swiper-slide {
+    position: relative;
+    display: flex;
+    flex-direction: column;  
+    width: 100%;
+    min-height: 100%;
+    /* CLAVE: Oculta CUALQUIER desbordamiento, tanto vertical como horizontal */
+    overflow: hidden; /* <--- ESTA ES LA SOLUCIÓN */
+    -webkit-overflow-scrolling: touch;
+}
+.swiper-slide.lista-slide {
+    /* Permite el scroll vertical solo para el slide de la lista de pizzas */
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* CLAVE: Estilos para los slides de pizza individuales */
+.pizza-slide {
+    background-color: #000; /* Fondo negro por si la textura no cubre todo */
+}
+
+/* CLAVE: Pseudo-elemento para contener y animar la textura de fondo */
+.pizza-slide::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: var(--background-texture); /* Usa la variable CSS para la textura */
+    background-size: cover; /* CLAVE: Rellena el slide manteniendo la proporción, es responsive */
+    background-position: center; /* Centra la imagen */
+    background-repeat: no-repeat; /* Evita que la imagen se repita */
+    z-index: 0; /* CLAVE: Se establece como la capa base del slide. */
+    transform: scale(1.0); /* Estado inicial sin zoom */
+    transition: transform 25s linear; /* CLAVE: Duración muy larga (40s) y transición lineal para un efecto casi imperceptible */
+}
+
+/* --- CLAVE: Estilo para el fondo de información en los slides de pizza --- */
+    .pizza-slide-info-bg {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 20vh;
+        z-index: 15;
+        transform: translateY(calc(100% - 23px));
+        transition: transform 0.3s ease-out;
+        cursor: grab;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+/* --- CLAVE: Estilo para la imagen de fondo real --- */
+.info-panel-bg-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Rellena el espacio sin deformarse, recortando lo mínimo necesario */
+    z-index: -1; /* Se coloca detrás del contenido */
+}
+
+/* --- CLAVE: Contenedor para el texto, para que esté sobre la imagen --- */
+.info-panel-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0px;
+    padding: 20px;
+    margin-top: 15px;
+}
+
+
+/* --- CLAVE: Estilo para la descripción de la pizza en el panel inferior --- */
+.pizza-slide-description {
+    color: white;
+    text-align: center;
+            font-size: 1.35rem;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7); /* Sombra para mejorar legibilidad */
+    margin-block-start: 0em;
+    }
+
+
+/* --- CLAVE: Estilo para el nuevo botón de acción en el panel --- */
+.info-panel-action-btn {
+    background-color: #c90022;
+    color: white;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 9999px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    outline: none;
+}
+.info-panel-action-btn:hover {
+    background-color: #DC2626;
+}
+
+/* CLAVE: Pequeña pestaña para indicar que se puede deslizar */
+.pizza-slide-info-bg::after {
+    content: '';
+    position: absolute;
+    top: 10px; /* CLAVE: Se posiciona DENTRO del panel, en la parte superior */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 5px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 3px;
+}
+
+/* CLAVE: Aplica el efecto de zoom solo cuando el slide está activo */
+.pizza-slide.swiper-slide-active::before {
+    transform: scale(1.15); /* Escala el fondo al 115% */
+}
+
+/* --- INICIO: MODIFICACIÓN CRÍTICA (de la vez anterior) --- */
+.draggable-label {
+    position: absolute;
+    top: -9999px;  
+    left: -9999px;
+    
+    width: auto;
+    max-width: 55vw; /* <-- Tu solicitud de 25vw */
+    height: auto;    
+    
+    cursor: move;
+    z-index: 10;
+    user-select: none;
+    transform: rotate(0deg);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    opacity: 0;  
+    transition: opacity 0.5s ease;
+    
+    position: relative; 
+    line-height: 0; 
+    padding: 0;
+}
+/* --- FIN: MODIFICACIÓN CRÍTICA --- */
+
+
+/* CLAVE: Estilo que se aplica a la etiqueta MIENTRAS se arrastra */
+.draggable-label.dragging {
+    transform: scale(1.05);
+    cursor: grabbing;
+}
+
+.view-details-btn {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #EF4444;
+    color: white;
+    font-weight: bold;
+    padding: 12px 24px;
+    border-radius: 9999px;
+    text-decoration: none;
+    z-index: 20;
+    transition: background-color 0.3s;
+    border: none;
+    cursor: pointer;
+    outline: none;
+}
+.view-details-btn:hover {
+    background-color: #DC2626;
+}
+
+/* Header Styles */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1rem 1.5rem;
+    z-index: 101;  
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+/* --- CSS PARA LISTA DE PIZZAS (SLIDE 0) --- */
+.banner-container-slide0 {
+    width: 100%;
+    max-height: 200px;
+    overflow: hidden;
+    display: block;
+}
+
+.banner-container-slide0 img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+.pizza-list-container {
+    padding-top: 0px;
+    padding-bottom: 20px;
+}
+
+.pizza-item {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 5px 15px;
+    padding: 15px;
+    border-bottom: 1px solid #374151;
+    align-items: center;
+}
+
+.pizza-image-container {
+    grid-column: 1 / 2;
+    grid-row: 1 / 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 8px;
+    position: relative;
+}
+
+.pizza-image-container img {
+        width: 90%;
+        object-fit: fill;
+        min-height: 90px;
+    }
+
+
+.pizza-details-row {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pizza-info {
+    flex-grow: 1;
+}
+
+.pizza-name {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #fff;
+    margin: 0;
+}
+
+.pizza-price {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #981c1a;
+    margin: 0;
+    padding-left: 10px;
+    white-space: nowrap;
+}
+
+.pizza-description {
+    grid-column: 2 / 3;
+    grid-row: 2 / 3;
+    font-size: 0.9rem;
+    color: #d1d5db;
+    margin: 0;
+    padding: 0;
+}
+
+.pizza-actions-row {
+    grid-column: 2 / 3;
+    grid-row: 3 / 4;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 8px;
+}
+
+.actions-left {
+    display: flex;
+    gap: 8px;
+}
+
+.view-pizza-btn, .personalize-btn {
+    flex: 0 1 auto;
+    padding: 6px 12px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    border-radius: 9999px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    outline: none;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    white-space: nowrap;
+    margin: 0;
+    min-width: 70px;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.qty-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid #c90022;
+    background-color: transparent;
+    color: #c90022;
+    font-weight: bold;
+    font-size: 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    padding: 0;
+    line-height: 0;
+    transition: background-color 0.3s, color 0.3s;
+    outline: none;
+}
+.qty-btn:hover { background-color: rgba(201, 0, 34, 0.1); }
+.qty-btn:active { background-color: #c90022; color: white; }
+
+.view-pizza-btn { background-color: #374151; color: #d1d5db; border: 1px solid #4b5563; }
+.view-pizza-btn:hover { background-color: #4b5563; color: #fff; }
+.personalize-btn { background-color: #c90022; color: white; }
+.personalize-btn:hover { background-color: #b91c1c; }
+
+.view-pizza-btn:active, .personalize-btn:active {
+    transform: scale(0.95);
+}
+
+    .header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    display: flex
+;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 16px 40px;
+    box-sizing: border-box;
+}
+
+
+
+
+    .cart-action-btn {
+        position: absolute;
+        top: 5px;
+        left: 68px;
+        background-color: #0000009e;
+        color: white;
+        font-weight: bold;
+        font-size: 1.25rem;
+        width: 30px;
+        height: 30px;
+        line-height: 1;
+        padding: 0;
+        border-radius: 50%;
+        border: none;
+        cursor: pointer;
+        transition: background-color 0.3s, transform 0.2s;
+        outline: none;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 5;
+        
+    }
+
+
+.cart-action-btn:hover {
+    background-color: #D97706; /* Oscurecer al pasar el ratón */
+    transform: scale(1.05);
+}
+
+.cart-action-btn:active {
+    transform: scale(0.9);
+}
+
+
+
+/* Estilos del carrito y modal */
+.header-title { font-size: 1.875rem; font-weight: bold; color: #DC2626; }
+.cart-button { position: relative; background-color: #EF4444; color: white; border-radius: 9999px; padding: 0.5rem; border: none; cursor: pointer; transition: background-color 0.3s;     display: none;}
+.cart-button:hover { background-color: #DC2626; }
+.cart-button svg { height: 1.5rem; width: 1.5rem; }
+.cart-count { position: absolute; top: 0; right: 0; display: inline-flex; align-items: center; justify-content: center; padding: 0.25rem 0.5rem; font-size: 0.75rem; font-weight: bold; color: white; background-color: #F59E0B; border-radius: 9999px; transform: translate(50%, -50%); }
+.modal-overlay { position: fixed; inset: 0; background-color: rgba(17, 24, 39, 0.8); z-index: 100; display: none; align-items: center; justify-content: center; }
+.modal-overlay.visible { display: flex; }
+.modal-content { background-color: #1f2937; padding: 2rem; border-radius: 1.5rem; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); width: 100%; max-width: 42rem; color: #fff; transform: scale(0.95); transition: transform 0.3s ease-out; }
+.modal-overlay.visible .modal-content { transform: scale(1); }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.modal-title { font-size: 1.5rem; font-weight: bold; }
+.close-button { color: #9ca3af; background: none; border: none; cursor: pointer; transition: color 0.2s; }
+.close-button:hover { color: #fff; }
+.close-button svg { width: 1.5rem; height: 1.5rem; }
+#cartItems { max-height: 20rem; overflow-y: auto; margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+.cart-item { display: flex; align-items: center; gap: 1rem; background-color: #374151; padding: 1rem; border-radius: 0.75rem; }
+.cart-item-img { width: 5rem; height: 5rem; object-fit: cover; border-radius: 0.5rem; }
+.cart-item-details { flex-grow: 1; }
+.cart-item-name { font-weight: 600; font-size: 1.125rem; }
+.cart-item-ingredients { font-size: 0.875rem; color: #d1d5db; margin: 0.25rem 0; }
+.cart-item-price { font-weight: bold; color: #EF4444; }
+.remove-from-cart-btn { background: none; border: none; color: #9ca3af; font-size: 1.5rem; cursor: pointer; transition: color 0.2s; }
+.remove-from-cart-btn:hover { color: #fff; }
+.totals, .checkout-form { border-top: 1px solid #4b5563; padding-top: 1rem; margin-top: 1.5rem; }
+.totals-row { display: flex; justify-content: space-between; font-size: 1.125rem; margin-bottom: 0.5rem; }
+.totals-row.total { font-size: 1.5rem; font-weight: bold; margin-top: 0.5rem; }
+.form-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+
+.form-group label { display: block; font-size: 0.875rem; font-weight: 500; color: #d1d5db; margin-bottom: 0.25rem; }
+.form-input, .form-select, .form-textarea { width: 100%; background-color: #374151; color: #fff; border: 1px solid #4b5563; border-radius: 0.375rem; padding: 0.5rem 0.75rem; box-sizing: border-box; transition: border-color 0.2s, box-shadow 0.2s; }
+.form-input:focus, .form-select:focus, .form-textarea:focus { outline: none; border-color: #EF4444; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.3); }
+.form-textarea { resize: vertical; }
+#pagoMovilForm { display: none; }
+#pagoMovilForm.visible { display: grid; }
+.confirm-order-btn { width: 100%; background-color: #DC2626; color: white; font-weight: bold; padding: 0.75rem 1.5rem; border-radius: 9999px; margin-top: 1.5rem; border: none; cursor: pointer; transition: background-color 0.3s; }
+.confirm-order-btn:hover { background-color: #B91C1C; }
+#appMessage { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) scale(0); padding: 0.75rem 1.5rem; border-radius: 0.5rem; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); z-index: 150; transition: transform 0.3s; }
+#appMessage.visible { transform: translateX(-50%) scale(1); }
+#appMessage.success { background-color: #10B981; color: white; }
+#appMessage.error { background-color: #EF4444; color: white; }
+
+
+
+/* --- NUEVO: ESTILOS PARA EL SLIDE DE MASA (Índice 1) --- */
+.masa-slide {
+    background-color: #e6e6e6; /* Fondo blanco/gris claro para la masa */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative; /* Para posicionar la imagen y el texto */
+    overflow: hidden;
+}
+
+.masa-slide .masa-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 20px;
+}
+
+.masa-slide .masa-background-img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Cubre todo el slide */
+    filter: brightness(0.9); /* Oscurece un poco la imagen para el texto */
+}
+
+.masa-slide .masa-text-box {
+    position: relative;
+    z-index: 10;
+    padding: 20px;
+    /*background-color: rgba(0, 0, 0, 0.5); /* Fondo semitransparente para el texto */
+    color: white;
+    text-align: center;
+    max-width: 80%;
+    min-height: 20%; /* Altura mínima para que se note el cuadro */
+    border-radius: 10px;
+    display: flex; /* Para centrar el contenido (que está vacío por ahora) */
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+/* 1. MASA Estilos del Contenedor del Slide (Fondo) - MODIFICADO */
+.slide-personalizado-2 {
+    background-image: url('/pizzaon/img/assets/slide2.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    position: relative; 
+    display: flex; 
+    flex-direction: column;
+    /* >>> CAMBIO IMPORTANTE AQUI: Centra el contenido horizontalmente en el contenedor flex */
+    align-items: center; 
+    /* >>> OPCIONAL: Para centrar todo verticalmente en el slide */
+    /* justify-content: center; */ /* Si quieres que el bloque completo de titulo y texto esté centrado verticalmente */
+    justify-content: flex-start; /* Mantenemos flex-start para que el contenido empiece desde arriba */
+
+    padding-top: 5vh;
+    text-align: center; /* Esto centra el texto DENTRO de los elementos si son más anchos */
+}
+
+/* 2. Estilos de la IMAGEN del Título - MODIFICADO */
+.titulo-img-slide2 {
+    width: 74%;
+    max-width: 700px;
+    height: auto;
+    margin-bottom: 2vh;
+    z-index: 10;
+    /* >>> CAMBIO IMPORTANTE AQUI: Centrar la imagen si no es un elemento de bloque con width 100% o flex */
+    display: block; /* Asegura que la imagen sea un bloque para que margin auto funcione */
+    margin-left: auto;
+    margin-right: auto;
+    /* O si el padre tiene text-align: center; y la imagen es inline-block, esto la centraría.
+       Pero con flex y align-items: center en el padre, y display: block en el hijo, ya debería estar centrada. */
+}
+.contenido-slide2{margin-top: 20px; margin-bottom: 20px;
+}
+/* 3. Estilos del Cuadro de Texto - MODIFICADO */
+.texto-slide2 {
+    font-family: 'League Spartan', sans-serif; 
+    font-size: 16px; 
+    line-height: 1.5;
+    width: 74%;
+    max-width: 700px;
+    /* >>> CAMBIO IMPORTANTE AQUI: Usa margin auto para centrar elementos de bloque con ancho fijo/max-width */
+    margin-left: auto; 
+    margin-right: auto;
+    margin-top: 0; /* Aseguramos que no haya un margen superior inesperado */
+    
+    z-index: 10;
+    border-radius: 5px;
+    color: #333333;
+    text-align: justify;
+    letter-spacing: -0.5px;
+}
+.texto-slide1{    
+    font-family: 'League Spartan', sans-serif; 
+    font-size: 16px; 
+    line-height: 1.5;
+    width: 74%;
+    max-width: 700px;
+    margin-bottom: 2vh;
+    margin-left: auto; 
+    margin-right: auto;
+    margin-top: 0;
+    margin-bottom: 0;
+    z-index: 10;
+    border-radius: 5px;
+    color: #000000;
+    text-align: justify;
+    letter-spacing: -0.5px;
+}
+
+@media (max-width: 420px){
+    .slide-personalizado-2 {
+    background-image: url('/pizzaon/img/assets/slide2_169.png');
+    padding-top: 20px;
+    }
+    .texto-slide1{ 
+        line-height: 1;
+        max-width: 74%;
+        font-size: 16px;
+        margin-bottom: 2vh;
+    }
+    .texto-slide2 {
+        line-height: 1;
+        max-width: 74%;
+        font-size: 16px;
+    }
+    .titulo-img-slide2 {
+        width: 74%;
+        margin-bottom: 2vh;
+    }
+}
+@media (min-width: 550px){
+    .texto-slide1{ 
+        line-height: 1.2;
+        font-size: 20px;
+        margin-bottom: 2vh;
+    }
+    .texto-slide2 {
+        line-height: 1.2;
+        font-size: 20px;
+        margin-bottom: 2vh;
+    }
+        .titulo-img-slide2 {
+        width: 74%;
+        margin-bottom: 3vh;
+    }
+}
+
+.pizza-modal-overlay {
+    position: fixed; inset: 0; background-color: rgba(0, 0, 0, 0.9);
+    z-index: 200; display: none; flex-direction: column;
+    justify-content: center; align-items: center;
+    padding: 10px; box-sizing: border-box;
+}
+.pizza-modal-overlay.visible { display: flex; }
+.pizza-modal-content {
+    position: relative; width: 100%;
+    display: flex; flex-direction: column; align-items: center;
+}
+.pizza-modal-close-btn {
+    /* Mantenemos la posición, pero ajustamos 'top' y 'right' */
+    position: absolute; 
+    top: 10px; 
+    right: 20px;
+    
+    background-color: #fff; 
+    color: #000; 
+    border: none;
+    width: 35px; 
+    height: 35px; 
+    border-radius: 50%;
+    
+    font-size: 1.5rem; 
+    line-height: 1; 
+    cursor: pointer;
+    z-index: 10; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    
+    /* CLAVE: Usamos Flexbox para centrar perfectamente la "X" */
+    display: flex;
+    justify-content: center; /* Centrado horizontal */
+    align-items: center;   /* Centrado vertical */
+    padding: 0; /* Aseguramos que no haya padding que lo descentre */
+}
+.pizza-zoom-container {
+    width: 100%; border-radius: 15px;
+    overflow: hidden;
+    touch-action: none;
+}
+#modalPizzaImage {
+    width: 100%; height: auto; display: block;
+    transition: transform 0.3s ease-out;
+    cursor: zoom-in;
+}
+.pizza-zoom-container.zoomed #modalPizzaImage { cursor: grab; }
+.pizza-zoom-container.zoomed #modalPizzaImage:active { width: 100vw; cursor: grabbing; }
+.zoom-hint {
+    color: #F59E0B;
+    font-size: 1rem;
+    margin-top: 5px;
+    transition: opacity 0.3s;
+}
+.zoom-footer {
+    position: fixed; bottom: 0; left: 0; width: 100%;
+    padding: 20px; box-sizing: border-box; display: flex; justify-content: center;
+    z-index: 210; opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+}
+.zoom-footer.visible { opacity: 1; pointer-events: auto; }
+#zoomOutBtn {
+    background-color: #fff; color: #1f2937; font-weight: bold; padding: 10px 25px;
+    border-radius: 9999px; border: none; font-size: 1rem; cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+
+/*
+---
+--- INICIO DE ESTILOS DE 1.php (ENCAPSULADOS Y MODIFICADOS)
+---
+*/
+
+/* 1. Estilos base para el slide de bienvenida */
+.swiper-slide.bienvenida-slide {
+    background-color: #c90022;
+    margin: 0;
+    padding: 0;
+    display: flex; /* Anula el 'flex-direction: column' de .swiper-slide */
+    justify-content: center;
+    align-items: center;
+    min-height: 100%;
+    -webkit-tap-highlight-color: transparent;
+    font-family: 'League Spartan', sans-serif;
+    color: white;
+    overflow: hidden; /* Oculta el overflow-x del body */
+    flex-direction: row; /* Asegura que el contenedor principal se pueda centrar */
+}
+
+/* 2. Estilos para el contenido de 1.php, AHORA DENTRO de .bienvenida-slide */
+.swiper-slide.bienvenida-slide .contenedor-principal {
+    width: 100vw;
+    height: 100vh; /* Fallback */
+    height: 100dvh; /* Altura dinámica */
+    background-color: #ff002b;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* Centra verticalmente */
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* MODIFICADO: .page-content ahora usa flexbox para centrar y distribuir el espacio */
+.swiper-slide.bienvenida-slide .page-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    width: 100%;
+    padding: 0;
+    margin-top: -7vh; /* Mantiene el ajuste inicial */
+    flex-grow: 1; /* Ocupa el espacio vertical disponible */
+    justify-content: center; /* Centra los hijos flexibles (botones, banners) */
+}
+
+.swiper-slide.bienvenida-slide .logo-pizza-on {
+    margin-top: 10px;
+    /* Quitamos margin-bottom: auto para que el flex-grow de .page-content funcione */
+    /* margin-bottom: auto; */ 
+}
+
+.swiper-slide.bienvenida-slide .logo-pizza-on div {
+    /* El div Lottie tiene el mismo tamaño que el img original */
+    width: 70vw;
+    max-width: 280px;
+    height: auto;
+}
+
+.swiper-slide.bienvenida-slide .boton-largo {
+    width: 75vw;
+    max-width: 350px;
+    min-width: 300px;
+    height: 58px;
+    background-color: #b90021;
+    color: white;
+    border: none;
+    border-radius: 36px;
+   display: flex;
+    justify-content: center; /* <<< Centra el grupo (texto + imagen) horizontalmente */
+    align-items: center;   /* <<< Centra el grupo verticalmente */
+    gap: 5px;             /* <<< Espacio de 5px entre texto e imagen */
+
+    font-family: 'League Spartan', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1em, 4vw, 1.25em);
+    position: relative;          /* Contexto para la imagen absoluta */
+    text-align: center;          /* <<< Centra el texto (nodo de texto) */
+    line-height: 58px;           /* <<< Ayuda a centrar verticalmente el texto (igual a la altura) */
+    
+    padding: 0 30px; 
+    box-sizing: border-box; 
+    cursor: pointer;
+    margin: 2vh 0;
+    z-index: 2;
+    transition: transform 0.1s ease, background-color 0.1s ease;
+    white-space: nowrap;
+    border: solid 1px rgb(255 89 89);
+}
+
+
+/* 3. Estilos generales para la imagen (Posición Absoluta) */
+.swiper-slide.bienvenida-slide .boton-largo img {
+    height: 20px;               /* Altura de la imagen */
+    width: auto;                /* Mantiene proporción */
+    position: absolute;         /* <<< Saca la imagen del flujo */
+    top: 50%;                   /* <<< Centra verticalmente */
+    transform: translateY(-50%); /* <<< Ajuste fino vertical */
+    
+    /* Quitamos order */
+    /* order: ...; */
+}
+
+/* 4. Posición específica para la flecha DERECHA */
+.swiper-slide.bienvenida-slide .boton-pizzas-desnudo img {
+     right: 10px; /* <<< Pega la imagen cerca del borde derecho (ajusta 10px) */
+}
+
+/* 5. Posición específica para la flecha IZQUIERDA */
+.swiper-slide.bienvenida-slide .boton-masa img {
+     left: 10px; /* <<< Pega la imagen cerca del borde izquierdo (ajusta 10px) */
+}
+
+.swiper-slide.bienvenida-slide .grupo-botones {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    width: 75vw;
+    max-width: 350px;
+    min-width: 300px;
+    z-index: 2;
+    margin: 2vh 0; /* Añadido margen vertical similar al boton-largo */
+    /* Quitamos el margin-top fijo */
+    /* margin-top: 10vh; */
+}
+
+.swiper-slide.bienvenida-slide .grupo-botones button {
+    flex: 1;
+    height: 58px;
+    background-color: #b90021;
+    color: white;
+    border: none;
+    border-radius: 36px;
+    cursor: pointer;
+    border: solid 1px rgb(255 89 89);
+    font-family: 'League Spartan', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1em, 4vw, 1.25em);
+}
+
+.swiper-slide.bienvenida-slide .boton-largo,
+.swiper-slide.bienvenida-slide .grupo-botones button {
+    transition: transform 0.1s ease, background-color 0.1s ease;
+}
+
+.swiper-slide.bienvenida-slide .boton-largo:active,
+.swiper-slide.bienvenida-slide .grupo-botones button:active {
+    background-color: #88031b;
+    transform: scale(0.98);
+}
+
+/* --- INICIO: NUEVO CONTENEDOR DE BANNERS --- */
+.swiper-slide.bienvenida-slide .banner-flex-container {
+    position: relative; /* Para que los banners absolutos se posicionen respecto a él */
+    width: 100%;
+    height: 120px; /* Altura fija estimada para contener los banners rotados */
+    z-index: 1;
+    overflow: visible; /* Esconde partes de los banners que se salgan */
+}
+/* --- FIN: NUEVO CONTENEDOR DE BANNERS --- */
+
+.swiper-slide.bienvenida-slide .banner-wrapper {
+    position: absolute;
+    /* 'top' y 'left' ahora son relativos a .banner-flex-container */
+    top: 50%;
+    left: -25%; /* Mantenemos el desplazamiento para la animación */
+    width: 150%; /* Mantenemos el ancho para la animación */
+    transform-origin: center;
+    overflow: hidden;
+    height: 50px; /* Altura original del track */
+
+}
+
+.swiper-slide.bienvenida-slide #banner-wrapper-1 {
+    transform: translateY(-50%) rotate(356deg) translateY(0vh); /* Centrado vertical y ajuste */
+}
+
+.swiper-slide.bienvenida-slide #banner-wrapper-2 {
+    transform: translateY(-50%) rotate(11deg) translateY(0vh); /* Centrado vertical y ajuste */
+}
+
+.swiper-slide.bienvenida-slide .banner-track {
+    width: 100%;
+    height: 50px;
+    animation: scroll-bg 25s linear infinite;
+}
+
+/* --- RUTAS DE BANNER ACTUALIZADAS --- */
+.swiper-slide.bienvenida-slide #banner-wrapper-1 .banner-track {
+    background: url('/pizzaon/img/assets/banner1.png') repeat-x;
+    background-size: auto 100%;
+}
+
+.swiper-slide.bienvenida-slide #banner-wrapper-2 .banner-track {
+    background: url('/pizzaon/img/assets/banner2.png') repeat-x;
+    background-size: auto 100%;
+}
+/* --- FIN DE RUTAS ACTUALIZADAS --- */
+
+.swiper-slide.bienvenida-slide .contenedor-felicitta {
+    width: 90%;
+    max-width: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    /* Quitamos margin-top: auto */
+    /* margin-top: auto; */
+    margin-bottom: 4vh; /* Mantiene el espacio inferior */
+    transform: translate(-0.75vh, 0px);
+
+}
+
+.swiper-slide.bienvenida-slide .logo-felicitta {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.swiper-slide.bienvenida-slide .logo-felicitta img {
+    width: 173px;
+    height: 50px;
+}
+
+.swiper-slide.bienvenida-slide .contenedor-manos {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    transform: translate(-5vh, -6px); 
+}
+
+.swiper-slide.bienvenida-slide .logo-mano-fija img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+}
+
+.swiper-slide.bienvenida-slide #contenedor-movil {
+    position: absolute; /* Se posiciona relativo a .contenedor-principal */
+    width: 100px;
+    height: 100px;
+    cursor: grab;
+    z-index: 10;
+    user-select: none;
+    visibility: hidden; /* Se hace visible con JS */
+}
+
+.swiper-slide.bienvenida-slide #mano-giratoria {
+    width: 100%;
+    height: 100%;
+    animation: girar 15s linear infinite;
+}
+
+.swiper-slide.bienvenida-slide #mano-giratoria img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+}
+
+.swiper-slide.bienvenida-slide #logo-estatico-pequeno {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    top: 49%;
+    left: 49%;
+    transform: translate(-50%, -50%);
+    z-index: 11;
+}
+
+.swiper-slide.bienvenida-slide #logo-estatico-pequeno img {
+    width: 103px;
+}
+
+.swiper-slide.bienvenida-slide .boton-masa {
+    margin-bottom: 0px; /* Mantiene este ajuste específico */
+}
+/*
+---
+--- FIN DE ESTILOS DE 1.php
+---
+*/
+
+/* --- INICIO: NUEVOS ESTILOS PARA INFO DE PIZZA EN MODAL --- */
+.pizza-modal-info {
+    width: 100%;
+    padding: 0 15px; /* Solo padding horizontal */
+    box-sizing: border-box;
+    text-align: center;
+    margin-top: 15px; /* Espacio después de la imagen */
+}
+
+.pizza-modal-name {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #ffffff;
+    margin: 0 0 5px 0; /* Margen pequeño abajo */
+}
+
+.pizza-modal-description {
+    font-size: 1.2rem;
+    font-weight: normal; /* Regular */
+    color: #ffffff;
+    margin: 0;
+    line-height: 1.4; /* Espacio entre líneas */
+}
+
+/* Ajuste para que quede compacto */
+.zoom-hint { 
+    margin-top: 10px !important; /* Reducido de 15px a 10px */ 
+}
+
+/* 1. Estilos del Header (LO MÁS IMPORTANTE) */
+
+
+.home-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px; 
+    z-index: 1; /* Relativo al header */
+    color: white;
+    scale: 1.2;
+    
+    /* --- Lógica de Transición --- */
+    opacity: 0;
+    visibility: hidden;
+    /* Transicionamos todo para un fundido suave de color/padding */
+    transition: all 0.2s ease-out;
+}
+
+/* 2. Estilo VISIBLE POR DEFECTO (Para slides de pizza 3+) */
+/* El JS añade .visible */
+.home-button.visible {
+    opacity: 1;
+    visibility: visible;
+    border-radius: 38px;
+}
+
+/* 3. Estilo VISIBLE DE LISTA (Para slide de menú 0) */
+/* El JS añade .visible y también .homelista-button */
+.home-button.homelista-button.visible {
+    opacity: 1;
+    position: relative;
+    top: 4px;
+    left: -7px;
+}
+
+/* Hover genérico para ambos estados visibles */
+.home-button.visible:hover {
+    opacity: 1;
+}
+
+/* Esta clase ya no es necesaria, la eliminamos */
+/* .homelista-button { ... } */
+
+/* 3. Estilo para el Título "MENÚ" (Sin cambios) */
+.menu-title {
+    font-size: 1.9rem;
+    font-weight: 900;
+    color: #d2d2d2;
+    text-align: center;
+    margin-top: 27px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+@media (max-width: 400px) {
+    .home-button {
+    scale: 0.9;
+    }
+    .menu-title {
+    font-size: 1.5rem;
+}
+}
+    
+
+
+/* --- INICIO: NUEVOS ESTILOS AÑADIDOS PARA PRECIO_BG --- */
+
+/* * 1. Estilo para la imagen BASE (la etiqueta)
+*/
+.label-base-image {
+    max-width: 300px;
+    height: auto;
+    display: block;
+    user-select: none;
+    pointer-events: none;
+}
+
+/* * 2. Estilo para el CONTENEDOR del precio (reemplaza a .label-price-image)
+*/
+
+.label-price-container {
+    position: absolute;
+    z-index: 3;
+    user-select: none;
+    pointer-events: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* * 3. NUEVO: Estilo para la IMAGEN DE FONDO del precio
+*/
+.label-price-bg-image {
+    width: 120px;
+    display: block;
+}
+
+/* * 4. NUEVO: Estilo para el TEXTO del precio
+*/
+.label-price-text {
+    position: absolute; /* Se superpone a la imagen de fondo */
+    z-index: 4; /* Encima de .label-price-bg-image */
+
+    /* --- Tus estilos --- */
+    font-family: 'Permanent Marker', cursive;
+    color: #000000; /* Negro */
+    
+    /* --- Estilos adicionales para legibilidad --- */
+    font-weight: 700; /* Bold */
+    white-space: nowrap; /* Evita que el precio se parta en dos líneas */
+    
+    /* * Tamaño de fuente dinámico: */
+    font-size: 2.3rem;
+    
+    /* --- INICIO DE LA MODIFICACIÓN --- */
+    display: flex;
+    align-items: flex-start; 
+    font-weight: 400;
+    line-height: 1;
+    /* --- FIN DE LA MODIFICACIÓN --- */
+}
+
+
+/* * 5. NUEVO: Estilos para las partes del precio */
+.price-currency {
+    /* 80% del tamaño, para que sea un poco más pequeño */
+    font-size: 0.8em; 
+    /* Ajuste para que se alinee bien con flex-start */
+    line-height: 1.2; 
+    /* Pequeña separación */
+    margin-right: 1px;
+}
+
+.price-integer {
+    line-height: 1; /* Altura de línea base */
+}
+
+.price-decimal {
+    /* 40% más pequeño = 60% del tamaño base (0.6em) */
+    font-size: 0.6em; 
+    /* Ajuste para que se alinee bien con flex-start */
+    line-height: 1; 
+    padding-left: 1px;
+}
+
+
+/* --- Media Queries (Mantenidas como estaban, pero limpiando las posiciones del precio) --- */
+@media (max-width: 425px) {
+      .pizza-item {
+        grid-template-columns: 80px 1fr;
+      }
+      .pizza-image-container img {
+        min-height: 60px;
+      }
+      .pizza-name, .pizza-price {
+        font-size: 1.1rem;
+      }
+      .view-pizza-btn, .personalize-btn {
+         padding: 5px 10px;
+         font-size: 0.7rem;
+      }
+      .banner-container-slide0 {
+        max-height: 120px;
+      }
+      .pizza-slide-description {
+        color: white;
+        text-align: center;
+        font-size: 1rem;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+        
+        
+    }
+    .header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 12px 30px;
+    box-sizing: border-box;
+}
+.label-base-image {
+    max-width: 170px;
+    height: auto;
+    display: block;
+    user-select: none;
+    pointer-events: none;
+}
+.label-price-bg-image {
+    width: 70px;
+    display: block;
+}
+.label-price-text {
+    font-size: 1.7rem;
+}
+.swiper-slide.bienvenida-slide .contenedor-manos {
+
+    transform: translate(-2vh, -6px); 
+}
+
+}
+
+@media (min-width: 768px) { 
+    .form-grid { grid-template-columns: 1fr 1fr; } 
+    .form-grid .col-span-2 { grid-column: span 2 / span 2; } 
+
+    .swiper-slide.bienvenida-slide .logo-pizza-on div {
+        max-width: 350px;
+    }
+    .swiper-slide.bienvenida-slide .boton-largo,
+    .swiper-slide.bienvenida-slide .grupo-botones {
+        max-width: 450px;
+    }
+    .swiper-slide.bienvenida-slide .boton-largo,
+    .swiper-slide.bienvenida-slide .grupo-botones button {
+        height: 80px;
+        font-size: 1.8em;
+    }
+}
+
+@media (min-width: 1024px) {
+    .swiper-slide.bienvenida-slide .logo-pizza-on div {
+        max-width: 400px;
+    }
+    .swiper-slide.bienvenida-slide .boton-largo,
+    .swiper-slide.bienvenida-slide .grupo-botones {
+        max-width: 500px;
+    }
+}
+
+@media (min-height: 900px) {
+    .pizza-slide-description {
+            color: white;
+            text-align: center;
+            font-size: 1.75rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+            margin: 4% 8%;
+        }
+    .info-panel-action-btn {
+        background-color: #c90022;
+        color: #ffffff;
+        font-weight: bold;
+        padding: 10px 20px;
+        border-radius: 9999px;
+        border: none;
+        cursor: pointer;
+        transition: background-color 0.3s, transform 0.2s;
+        outline: none;
+        font-size: 1rem;
+    }
+    .pizza-modal-description { /* Ajuste específico para altura > 900px */
+        font-size: 1.2rem;
+        font-weight: normal;
+        color: #ffffff;
+        margin: 2% 20%; /* Mantenido de tu versión */
+        line-height: 1.4;
+    }
+        .swiper-slide.bienvenida-slide .boton-largo,
+    .swiper-slide.bienvenida-slide .grupo-botones button {
+        height: 80px;
+        font-size: 1.5em;
+    }
+}
+
+@media (orientation: landscape) {
+.pizza-zoom-container.zoomed {
+        width: 100vw;
+        height: auto;
+    }
+.pizza-modal-content {
+    width:auto;
+    height:95vh;
+}
+#modalPizzaImage {
+    height: 80vh;
+    margin:auto;
+}
+
+}
+
+@media (orientation: portrait) {
+    .pizza-zoom-container.zoomed {
+        height: 100vh;
+        width: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .pizza-zoom-container.zoomed #modalPizzaImage {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+    .pizza-modal-content {max-width: none;     width:auto;
+    width: auto;
+    margin: auto;
+    }
+    
+    #modalPizzaImage {
+    max-height: 85vh;
+
+}
+}
